@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Difference — Café, Harbor, Night Market &amp; Garden</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">A tiny observation game</div>
+    <h1>Spot the <span class="accent">Difference</span></h1>
+    <p class="subtitle">Two pictures, nine sneaky changes. Tap a difference on either side to ring it on both — fewer mistakes and hints mean a bigger score.</p>
+  </header>
+
+  <main class="card">
+    <div class="controls">
+      <div class="levels" id="levelButtons" role="group" aria-label="Choose a level"></div>
+      <div class="seg" id="difficultySeg" role="group" aria-label="Difficulty">
+        <button type="button" data-diff="relaxed" aria-pressed="false">Relaxed</button>
+        <button type="button" data-diff="normal" aria-pressed="true">Normal</button>
+        <button type="button" data-diff="challenge" aria-pressed="false">Challenge</button>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Game statistics">
+      <div class="stat"><div class="label">Found</div><div class="value" id="statFound">0 / 9</div></div>
+      <div class="stat remaining"><div class="label">Remaining</div><div class="value" id="statRemaining">9</div></div>
+      <div class="stat" id="statTimeBox"><div class="label" id="statTimeLabel">Time</div><div class="value" id="statTime">0:00</div></div>
+      <div class="stat"><div class="label">Score</div><div class="value" id="statScore">0</div></div>
+      <div class="stat"><div class="label">Mistakes</div><div class="value" id="statMistakes">0</div></div>
+      <div class="stat"><div class="label">Hints left</div><div class="value" id="statHints">3</div></div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="board-wrap">
+      <div class="board" id="board">
+        <figure class="panel">
+          <figcaption class="panel-label"><span id="labelA">Original</span><span class="tag">A</span></figcaption>
+          <div class="stage" id="stageA" tabindex="0" role="application"
+               aria-label="Original picture. Click a difference, or use arrow keys and Enter."></div>
+        </figure>
+        <figure class="panel">
+          <figcaption class="panel-label"><span id="labelB">Changed</span><span class="tag alt">B</span></figcaption>
+          <div class="stage" id="stageB" tabindex="0" role="application"
+               aria-label="Changed picture. Click a difference, or use arrow keys and Enter."></div>
+        </figure>
+      </div>
+
+      <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <div class="dialog">
+          <div class="trophy" id="dialogIcon">🏆</div>
+          <h2 id="dialogTitle">Level complete!</h2>
+          <p id="dialogText">You found every difference.</p>
+          <div class="rows">
+            <div class="row"><div class="label">Time</div><div class="value" id="dlgTime">0:00</div></div>
+            <div class="row"><div class="label">Mistakes</div><div class="value" id="dlgMistakes">0</div></div>
+            <div class="row"><div class="label">Score</div><div class="value" id="dlgScore">0</div></div>
+          </div>
+          <div class="btns">
+            <button class="btn btn-ghost" id="dlgReplay" type="button">Replay</button>
+            <button class="btn btn-primary" id="dlgNext" type="button">Next level →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-label="Paused">
+        <div class="dialog">
+          <div class="trophy">⏸️</div>
+          <h2>Paused</h2>
+          <p>The pictures are hidden while you take a breather.</p>
+          <div class="btns"><button class="btn btn-teal" id="resumeBtn" type="button">Resume</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="hintBtn" type="button">💡 Hint (−30)</button>
+      <button class="btn btn-teal" id="restartBtn" type="button">↻ Restart</button>
+      <button class="btn btn-ghost" id="pauseBtn" type="button">⏸ Pause</button>
+      <button class="btn btn-ghost" id="soundBtn" type="button" aria-pressed="false">🔇 Sound off</button>
+      <div class="status" id="status" aria-live="polite">Find all 9 differences!</div>
+    </div>
+
+    <div class="howto">
+      <strong>How to play:</strong> compare picture <strong>A</strong> and <strong>B</strong> and click (or tap) each of the
+      <strong>9 differences</strong> on either picture. A correct tap rings it on both sides (+100, plus streak bonuses).
+      A wrong tap is a mistake (−15). A hint glows near a remaining difference without pointing at it (−30).
+      Keyboard: focus a picture, move the ring with <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>, confirm with <kbd>Enter</kbd>.
+      Challenge mode counts down (3:00 on level 1, less on later levels) and uses smaller tap targets. Consecutive finds without a mistake earn streak bonuses.
+    </div>
+  </main>
+  <footer>Four hand-drawn SVG scenes · works fully offline · no downloads, no tracking</footer>
+</div>
+
+<script src="data.js"></script>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
